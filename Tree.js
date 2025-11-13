@@ -86,6 +86,26 @@ export default class Tree {
         }
         return node;
     }
+
+    find(value) {
+        let curr = this.root;
+
+        while (curr !== null) {
+            if (curr.data === value) {
+                return curr;
+            }
+
+            if (value < curr.data) {
+                curr = curr.left;
+            }
+
+            if (value > curr.data) {
+                curr = curr.right;
+            }
+        }
+
+        return curr;
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -98,3 +118,6 @@ treeTest.prettyPrint();
 treeTest.remove(4);
 
 treeTest.prettyPrint();
+
+treeTest.prettyPrint(treeTest.find(23));
+console.log(treeTest.find(20));
