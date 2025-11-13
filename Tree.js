@@ -109,6 +109,9 @@ export default class Tree {
     }
     
     levelOrderForEach(callback) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback is required to use this function.");
+        }
         const nodeQueue = new Queue();
         nodeQueue.enqueue(this.root);
 
@@ -138,5 +141,6 @@ treeTest.prettyPrint(treeTest.find(23));
 console.log(treeTest.find(20));
 
 treeTest.levelOrderForEach((node) => {
-    console.log(node.data)
+    console.log(node.data);
 })
+// treeTest.levelOrderForEach();
