@@ -160,6 +160,20 @@ export default class Tree {
         this.postOrderForEach(callback, node.right);
         callback(node);
     }
+    height(node = this.root) {
+        if (node === null) {
+            return 0;
+        }
+        let leftHeight = 0;
+        let rightHeight = 0;
+        if (node.left) {
+            leftHeight = 1 + this.height(node.left);
+        }
+        if (node.right) {
+            rightHeight = 1 + this.height(node.right);
+        }
+        return Math.max(leftHeight, rightHeight);
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -182,4 +196,6 @@ console.log(treeTest.find(20));
 treeTest.postOrderForEach((node) => {
     console.log(node.data);
 })
+
+console.log(treeTest.height());
 // treeTest.levelOrderForEach();
