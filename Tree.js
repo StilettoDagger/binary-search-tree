@@ -124,6 +124,42 @@ export default class Tree {
             callback(curr);
         }
     }
+
+    inOrderForEach(callback, node = this.root) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback is required to use this function.");
+        }
+        if (node === null) {
+            return
+        }
+        this.inOrderForEach(callback, node.left);
+        callback(node);
+        this.inOrderForEach(callback, node.right);
+    }
+
+    preOrderForEach(callback, node = this.root) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback is required to use this function.");
+        }
+        if (node === null) {
+            return;
+        }
+        callback(node);
+        this.preOrderForEach(callback, node.left);
+        this.preOrderForEach(callback, node.right);
+    }
+
+    postOrderForEach(callback, node = this.root) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback is required to use this function.");
+        }
+        if (node === null) {
+            return;
+        }
+        this.postOrderForEach(callback, node.left);
+        this.postOrderForEach(callback, node.right);
+        callback(node);
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -140,7 +176,10 @@ treeTest.prettyPrint();
 treeTest.prettyPrint(treeTest.find(23));
 console.log(treeTest.find(20));
 
-treeTest.levelOrderForEach((node) => {
+// treeTest.levelOrderForEach((node) => {
+//     console.log(node.data);
+// })
+treeTest.postOrderForEach((node) => {
     console.log(node.data);
 })
 // treeTest.levelOrderForEach();
