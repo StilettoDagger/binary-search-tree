@@ -107,6 +107,20 @@ export default class Tree {
 
         return curr;
     }
+    
+    levelOrderForEach(callback) {
+        const nodeQueue = new Queue();
+        nodeQueue.enqueue(this.root);
+
+        while (!nodeQueue.isEmpty()) {
+            const curr = nodeQueue.dequeue();
+
+            if (curr.left) nodeQueue.enqueue(curr.left);
+            if (curr.right) nodeQueue.enqueue(curr.right);
+
+            callback(curr);
+        }
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -122,3 +136,7 @@ treeTest.prettyPrint();
 
 treeTest.prettyPrint(treeTest.find(23));
 console.log(treeTest.find(20));
+
+treeTest.levelOrderForEach((node) => {
+    console.log(node.data)
+})

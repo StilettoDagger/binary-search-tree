@@ -10,7 +10,7 @@ export default class Queue {
     }
 
     dequeue() {
-        return this.queue.pop();
+        return this.queue.pop().value;
     }
 
     isEmpty() {
