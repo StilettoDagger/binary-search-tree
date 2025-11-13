@@ -6,7 +6,7 @@ export default class Tree {
 	}
 
 	buildTree(arr) {
-		arr.sort();
+		arr.sort((a, b) => a - b);
 		console.log(arr);
 		const n = arr.length;
 		this.root = this.createBST(arr, 0, n - 1);
@@ -36,8 +36,65 @@ export default class Tree {
 			this.prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 		}
 	}
+
+    insert(value, node = this.root) {
+        if (node === null) {
+            return new Node(value);
+        }
+        if (value < node.data) {
+            node.left = this.insert(value, node.left);
+        }
+        else {
+            node.right = this.insert(value, node.right);
+        }
+        return node;
+    }
+
+    getSuccessor(node) {
+        node = node.right;
+        while (node !== null && node.left !== null) {
+            node = node.left;
+        }
+        return node;
+    }
+
+    remove(value, node = this.root) {
+        if (node === null) {
+            return node;
+        }
+        if (value === node.data) {
+            if (node.left === null && node.right === null) {
+                return null;
+            }
+            else if (node.left && node.right === null) {
+                return node.left;
+            }
+            else if (node.left === null && node.right) {
+                return node.right;
+            }
+            else if (node.left && node.right) {
+                const next = this.getSuccessor(node);
+                [node.data, next.data] = [next.data, node.data];
+                node.right = this.remove(value, node.right);
+            }
+        }
+        else if (value < node.data) {
+            node.left = this.remove(value, node.left);
+        }
+        else {
+            node.right = this.remove(value, node.right);
+        }
+        return node;
+    }
 }
 
-const treeTest = new Tree([4, 5, 6, 3, 1]);
+const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
+
+const treeTest = new Tree(testArr);
+
+treeTest.insert(2);
+treeTest.prettyPrint();
+
+treeTest.remove(4);
 
 treeTest.prettyPrint();
