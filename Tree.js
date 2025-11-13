@@ -1,4 +1,5 @@
 import Node from "./Node.js";
+import Queue from "./Queue.js";
 
 export default class Tree {
 	constructor(arr) {
