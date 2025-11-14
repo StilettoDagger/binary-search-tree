@@ -238,33 +238,3 @@ export default class Tree {
         this.buildTree(newArr);
     }
 }
-
-const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
-
-const treeTest = new Tree(testArr);
-
-// treeTest.insert(2);
-treeTest.prettyPrint();
-
-// treeTest.remove(4);
-
-
-treeTest.prettyPrint(treeTest.find(23));
-console.log(treeTest.find(20));
-
-// treeTest.levelOrderForEach((node) => {
-//     console.log(node.data);
-// })
-treeTest.postOrderForEach((node) => {
-    console.log(node.data);
-})
-
-console.log(treeTest.height());
-// treeTest.levelOrderForEach();
-console.log(treeTest.depth(67));
-treeTest.insert(2);
-treeTest.prettyPrint();
-console.log(treeTest.depth(2));
-console.log(treeTest.isBalanced());
-treeTest.rebalance();
-treeTest.prettyPrint();
