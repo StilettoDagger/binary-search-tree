@@ -211,6 +211,22 @@ export default class Tree {
             }
             currentDepth++;
         }
+        return null;
+    }
+
+    isBalanced(node = this.root) {
+        if (node === null || (node.left === null && node.right === null)) {
+            return true;
+        }
+
+        const leftHeight = node.left ? this.height(null, node.left) : -1;
+        const rightHeight = node.right ? this.height(null, node.right) : -1;
+
+        if (Math.abs(leftHeight - rightHeight) > 1) {
+            return false;
+        }
+
+        return this.isBalanced(node.left) && this.isBalanced(node.right);
     }
 }
 
@@ -218,12 +234,11 @@ const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 
 const treeTest = new Tree(testArr);
 
-treeTest.insert(2);
+// treeTest.insert(2);
 treeTest.prettyPrint();
 
-treeTest.remove(4);
+// treeTest.remove(4);
 
-treeTest.prettyPrint();
 
 treeTest.prettyPrint(treeTest.find(23));
 console.log(treeTest.find(20));
@@ -238,4 +253,7 @@ treeTest.postOrderForEach((node) => {
 console.log(treeTest.height());
 // treeTest.levelOrderForEach();
 console.log(treeTest.depth(67));
+treeTest.insert(0);
+treeTest.prettyPrint();
 console.log(treeTest.depth(2));
+console.log(treeTest.isBalanced());
