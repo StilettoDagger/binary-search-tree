@@ -189,6 +189,29 @@ export default class Tree {
 
         return calcHeight(node);
     }
+
+    depth(value) {
+        let currentDepth = 0;
+
+        let curr = this.root;
+
+        if (curr === null) {
+            return null;
+        }
+
+        while (curr !== null) {
+            if (value === curr.data) {
+                return currentDepth;
+            }
+            if (value < curr.data) {
+                curr = curr.left;
+            }
+            else {
+                curr = curr.right;
+            }
+            currentDepth++;
+        }
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -214,3 +237,5 @@ treeTest.postOrderForEach((node) => {
 
 console.log(treeTest.height());
 // treeTest.levelOrderForEach();
+console.log(treeTest.depth(67));
+console.log(treeTest.depth(2));
