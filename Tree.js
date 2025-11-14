@@ -8,7 +8,6 @@ export default class Tree {
 
 	buildTree(arr) {
 		arr.sort((a, b) => a - b);
-		console.log(arr);
 		const n = arr.length;
 		this.root = this.createBST(arr, 0, n - 1);
 	}
@@ -228,6 +227,16 @@ export default class Tree {
 
         return this.isBalanced(node.left) && this.isBalanced(node.right);
     }
+    
+    rebalance() {
+        const newArr = [];
+
+        this.inOrderForEach((node) => {
+            newArr.push(node.data);
+        });
+
+        this.buildTree(newArr);
+    }
 }
 
 const testArr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
@@ -253,7 +262,9 @@ treeTest.postOrderForEach((node) => {
 console.log(treeTest.height());
 // treeTest.levelOrderForEach();
 console.log(treeTest.depth(67));
-treeTest.insert(0);
+treeTest.insert(2);
 treeTest.prettyPrint();
 console.log(treeTest.depth(2));
 console.log(treeTest.isBalanced());
+treeTest.rebalance();
+treeTest.prettyPrint();
