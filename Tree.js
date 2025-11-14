@@ -160,19 +160,34 @@ export default class Tree {
         this.postOrderForEach(callback, node.right);
         callback(node);
     }
-    height(node = this.root) {
-        if (node === null) {
-            return 0;
+    height(value = null, node = null) {
+
+        if (value === null && node === null) {
+            node = this.root;
         }
-        let leftHeight = 0;
-        let rightHeight = 0;
-        if (node.left) {
-            leftHeight = 1 + this.height(node.left);
+        else if (value !== null && node === null) {
+            node = this.find(value);
+            if (node === null) {
+                return node;
+            }
         }
-        if (node.right) {
-            rightHeight = 1 + this.height(node.right);
+
+        const calcHeight = (node) => {
+            if (node === null) {
+                return 0;
+            }
+            let leftHeight = 0;
+            let rightHeight = 0;
+            if (node.left) {
+                leftHeight = 1 + calcHeight(node.left);
+            }
+            if (node.right) {
+                rightHeight = 1 + calcHeight(node.right);
+            }
+            return Math.max(leftHeight, rightHeight);
         }
-        return Math.max(leftHeight, rightHeight);
+
+        return calcHeight(node);
     }
 }
 
